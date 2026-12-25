@@ -1,0 +1,20 @@
+# ColorOS / OPPO telemetry & ad blocking rules (Mihomo classical rule-provider, plain text format)
+# No action/policy suffix: choose the policy (e.g. 拦截/REJECT) in Bettbox 分流管理.
+# Note: onepush-identity-cn.heytapmobi.com and httpdns-push* are intentionally NOT included.
+PROCESS-NAME,com.oplus.olc
+DOMAIN,xlog-service.wanyol.com
+DOMAIN,rest-cn-feedback.heytapmobi.com
+DOMAIN,static-cn-feedback.heytapmobi.com
+DOMAIN,mdp-usertrace-cn.heytapmobi.com
+DOMAIN,cort-report-cn.heytapmobi.com
+DOMAIN,ums-telemetry-cn.heytapmobi.com
+DOMAIN,obus-cn.dc.heytapmobi.com
+DOMAIN,obus-conf-cn.heytapmobi.com
+DOMAIN,obus-config-cn.heytapmobi.com
+DOMAIN,obus-dctech-cn.heytapmobi.com
+DOMAIN,asdt.coloros.com
+DOMAIN,disaster.coloros.com
+DOMAIN,ilighthouse.apps.coloros.com
+DOMAIN,adx.ads.heytapmobi.com
+DOMAIN,adx.ads.oppomobile.com
+DOMAIN,push-ads-cn.heytapmobi.com
