@@ -4,7 +4,7 @@
 
 | 规则集 | behavior | format | 用途 |
 | --- | --- | --- | --- |
-| `ai-rules.txt` / `ai-rules.yaml` | `domain` | text / yaml | AI / LLM 服务（来自 appshubcc/bett-rules `meta` 分支的 `category-ai-!cn`），另加了 `+.hark.com`（Hark Pro）与 `+.pickle.com`（Pickle） |
+| `ai-rules.txt` / `ai-rules.yaml` | `domain` | text / yaml | AI / LLM 服务（来自 appshubcc/bett-rules `meta` 分支的 `category-ai-!cn`），另加了 `+.hark.com`（Hark Pro）、`+.pickle.com`（Pickle）与 `+.picklemem.com`（Pickle Memory） |
 | `coloros-reject.txt` / `coloros-reject.yaml` | `classical` | text / yaml | ColorOS / OPPO 遥测与广告拦截 |
 
 Raw 链接（`main` 分支）：

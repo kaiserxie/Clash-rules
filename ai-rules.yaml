@@ -2,7 +2,7 @@
 # Source: https://github.com/appshubcc/bett-rules (meta branch, geo/geosite/category-ai-!cn.yaml), synced 2026-12-26
 # Entries are Mihomo domain patterns: plain domain = exact match only; +.domain = the domain and all its subdomains.
 # No action/policy suffix: pick the policy (e.g. an AI / proxy group) as 默认出口 in Bettbox 分流管理.
-# Manually added: +.hark.com (Hark Pro, hark.com / app.hark.com); +.pickle.com (Pickle)
+# Manually added: +.hark.com (Hark Pro, hark.com / app.hark.com); +.pickle.com (Pickle); +.picklemem.com (Pickle Memory)
 payload:
   - servd-anthropic-website.b-cdn.net
   - copilot-proxy.githubusercontent.com
@@ -185,6 +185,7 @@ payload:
   - +.perplexity.ai
   - +.perplexity.com
   - +.pickle.com
+  - +.picklemem.com
   - +.plannotator.ai
   - +.poe.com
   - +.poecdn.net
