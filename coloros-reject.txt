@@ -2,6 +2,11 @@
 # No action/policy suffix: choose the policy (e.g. 拦截/REJECT) in Bettbox 分流管理.
 # Note: onepush-identity-cn.heytapmobi.com and httpdns-push* are intentionally NOT included.
 PROCESS-NAME,com.oplus.olc
+PROCESS-NAME,com.opos.ads
+PROCESS-NAME,com.heytap.openid
+PROCESS-NAME,com.heytap.pictorial
+PROCESS-NAME,com.nearme.instant.platform
+PROCESS-NAME,com.nearme.instant.card
 DOMAIN,xlog-service.wanyol.com
 DOMAIN,rest-cn-feedback.heytapmobi.com
 DOMAIN,static-cn-feedback.heytapmobi.com
