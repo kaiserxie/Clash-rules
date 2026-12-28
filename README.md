@@ -5,7 +5,7 @@
 | 规则集 | behavior | format | 用途 |
 | --- | --- | --- | --- |
 | `ai-rules.txt` / `ai-rules.yaml` | `domain` | text / yaml | AI / LLM 服务（来自 appshubcc/bett-rules `meta` 分支的 `category-ai-!cn`），另加了 `+.hark.com`（Hark Pro）、`+.pickle.com`（Pickle）、`+.picklemem.com`（Pickle Memory）与 `api.stytch.com`（Stytch auth） |
-| `coloros-reject.txt` / `coloros-reject.yaml` | `classical` | text / yaml | ColorOS / OPPO 纯广告与遥测拦截（共 50 条：6 条 `PROCESS-NAME` + 44 条域名，不含 OPPO AI 与推送/健康域名） |
+| `coloros-reject.txt` / `coloros-reject.yaml` | `classical` | text / yaml | ColorOS / OPPO 纯广告与遥测拦截（共 48 条：4 条 `PROCESS-NAME` + 44 条域名，不含 OPPO AI 与推送/健康域名） |
 
 Raw 链接（`main` 分支）：
 
