@@ -49,3 +49,5 @@ DOMAIN,asdt-server5-cn.allawntech.com
 DOMAIN,ua.prof.oppo.com
 DOMAIN,euler-saas-cn.heytapmobi.com
 DOMAIN,rtsig-prod-cn.heytapmobi.com
+DOMAIN,mdp-usertrace-cn.heytapdownload.com
+DOMAIN,static-apptips-cn.heytapdownload.com
