@@ -6,6 +6,7 @@
 | --- | --- | --- | --- |
 | `ai-rules.txt` / `ai-rules.yaml` | `domain` | text / yaml | AI / LLM 服务（来自 appshubcc/bett-rules `meta` 分支的 `category-ai-!cn`），另加了 `+.hark.com`（Hark Pro）、`+.pickle.com`（Pickle）、`+.picklemem.com`（Pickle Memory）与 `api.stytch.com`（Stytch auth） |
 | `coloros-reject.txt` / `coloros-reject.yaml` | `classical` | text / yaml | ColorOS / OPPO 纯广告与遥测拦截（共 48 条：4 条 `PROCESS-NAME` + 44 条域名，不含 OPPO AI 与推送/健康域名） |
+| `bettbox-nextdns.js` | — | Mihomo 覆写脚本 | 由 appshubcc/Bettbox 内置 `assets/scripts/managed.js` 导出的独立覆写脚本：国内/直连 DNS 改走 NextDNS（`https://dns.nextdns.io/889f35#DIRECT`），预设策略组 手动选择 / Meta / FCM / Google + 自定义组 遥测拦截（`coloros-reject`，REJECT）/ AI+（`ai-rules`） |
 
 Raw 链接（`main` 分支）：
 
@@ -13,9 +14,13 @@ Raw 链接（`main` 分支）：
 - https://raw.githubusercontent.com/kaiserxie/Clash-rules/main/ai-rules.yaml
 - https://raw.githubusercontent.com/kaiserxie/Clash-rules/main/coloros-reject.txt
 - https://raw.githubusercontent.com/kaiserxie/Clash-rules/main/coloros-reject.yaml
+- https://raw.githubusercontent.com/kaiserxie/Clash-rules/main/bettbox-nextdns.js
+- jsDelivr 镜像（国内手机直接下载用）：https://cdn.jsdelivr.net/gh/kaiserxie/Clash-rules@main/bettbox-nextdns.js
 
 说明：
 
 - 规则文件本身不带出口策略后缀，在 Bettbox 里用「默认出口」指定走哪个策略组。
 - `ai-rules.*` 的条目是 Mihomo 域名规则写法：裸域名只精确匹配该域名，`+.domain` 匹配该域名及全部子域名（等同 `DOMAIN-SUFFIX`）。
 - `ai-rules.*` 来源：<https://github.com/appshubcc/bett-rules>（`meta` 分支 `geo/geosite/category-ai-!cn`），2026-12-26 同步。
+- `bettbox-nextdns.js` 在 Bettbox 里用「覆写脚本 → + → 通过 URL 导入」导入，再到「覆写脚本」页右上角齿轮 →「按配置指定脚本」里选中它，替换「托管模式」。启用托管模式或覆写脚本时，Bettbox 的「覆写 DNS」页会被脚本自带的 DNS 配置接管，NextDNS 就写在脚本的 `chinaDNS` 里。
+- 脚本内置的 `coloros-reject` / `ai-rules` 规则集地址是 jsDelivr 带提交号的直链（`@97feed3…`，国内可达且不吃 `@main` 旧缓存）；规则文件更新后需要把脚本里的提交号改成最新提交号，再在 Bettbox 里对脚本点「同步」。
