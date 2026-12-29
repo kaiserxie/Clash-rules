@@ -49,3 +49,7 @@ DOMAIN,euler-saas-cn.heytapmobi.com
 DOMAIN,rtsig-prod-cn.heytapmobi.com
 DOMAIN,mdp-usertrace-cn.heytapdownload.com
 DOMAIN,static-apptips-cn.heytapdownload.com
+DOMAIN,zlsdk.1rtb.net
+DOMAIN,jp.ad.gameley.com
+DOMAIN,toblog.ctobsnssdk.com
+DOMAIN-SUFFIX,admobile.top
