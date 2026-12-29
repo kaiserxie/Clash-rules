@@ -8,6 +8,8 @@
  * 与内置 managed.js 相比只改了这几处：
  *   1. chinaDNS 改为 NextDNS 的 DoH（KK-OPPO 档案 889f35，走 #DIRECT 443 端口直连），
  *      让所有国内/直连 DNS 查询都经过 NextDNS 过滤；defaultDNS 仍用 223.6.6.6 / 119.29.29.29 解析 DoH 域名。
+ *      proxy-server-nameserver（解析订阅节点域名）单独用国内 AliDNS / DNSPod DoH（proxyServerDNS），
+ *      因为 dns.nextdns.io 服务器在境外，移动数据下直连可能超时或被拦，导致订阅节点全部解析失败。
  *   2. ruleOptionsEnable 按 KK 在 Bettbox 里实际启用的策略组预设（对应 2026-12-29 截图里的 20 个组）：
  *      手动选择、Meta、FCM、Google、GitHub、Microsoft、Apple、Steam、Twitter、Spotify、AdBlock 开启；
  *      其余内置组（自动选择、AI、YouTube、Telegram、TikTok、Netflix、PikPak、Crypto 等）关闭。
@@ -63,6 +65,8 @@ const directTestUrl = 'http://wifi.vivo.com.cn/blank.html';
 // 用于解析国内与直连域名以及节点自身的域名，默认加密
 // 改为 NextDNS（KK-OPPO 档案 889f35）DoH：443 端口直连（#DIRECT），不依赖容易被运营商干扰的 853 端口
 const chinaDNS = ['https://dns.nextdns.io/889f35#DIRECT'];
+// 解析订阅节点自身域名：留在国内 AliDNS / DNSPod DoH，不依赖境外 NextDNS（doh.pub 由 presetHosts 解析）
+const proxyServerDNS = ['https://223.5.5.5/dns-query#DIRECT', 'https://doh.pub/dns-query#DIRECT'];
 // 指定策略组查询，未命中分流规则的域名经默认代理兜底
 const policyDNS = (group) => [`tcp://1.1.1.1#${group}`, `8.8.8.8#${group}`];
 const groupDNS = (servers, group) => servers.map((server) => server.replace(/#.*$/, `#${encodeURIComponent(group)}`));
@@ -1033,7 +1037,7 @@ function buildDnsAndHostsConfig(config, dnsPolicies) {
     'fake-ip-range6': '2001:2::1/48',
     nameserver: policyDNS('默认代理'),
     'nameserver-policy': nameserverPolicy,
-    'proxy-server-nameserver': chinaDNS,
+    'proxy-server-nameserver': proxyServerDNS,
     'direct-nameserver': chinaDNS,
     'direct-nameserver-follow-policy': true,
     ...(Object.keys(proxyServerPolicy).length > 0 && {
