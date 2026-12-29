@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | `ai-rules.txt` / `ai-rules.yaml` | `domain` | text / yaml | AI / LLM 服务（来自 appshubcc/bett-rules `meta` 分支的 `category-ai-!cn`），另加了 `+.hark.com`（Hark Pro）、`+.pickle.com`（Pickle）、`+.picklemem.com`（Pickle Memory）与 `api.stytch.com`（Stytch auth） |
 | `coloros-reject.txt` / `coloros-reject.yaml` | `classical` | text / yaml | ColorOS / OPPO 纯广告与遥测拦截（共 48 条：4 条 `PROCESS-NAME` + 44 条域名，不含 OPPO AI 与推送/健康域名） |
-| `bettbox-nextdns.js` | — | Mihomo 覆写脚本 | 由 appshubcc/Bettbox 内置 `assets/scripts/managed.js` 导出的独立覆写脚本：国内/直连 DNS 改走 NextDNS（`https://dns.nextdns.io/889f35#DIRECT`），预设策略组 手动选择 / Meta / FCM / Google + 自定义组 遥测拦截（`coloros-reject`，REJECT）/ AI+（`ai-rules`） |
+| `bettbox-nextdns.js` | — | Mihomo 覆写脚本 | 由 appshubcc/Bettbox 内置 `assets/scripts/managed.js` 导出的独立覆写脚本：国内/直连 DNS 改走 NextDNS（`https://dns.nextdns.io/889f35#DIRECT`），预设 20 个策略组（默认代理、遥测拦截、手动选择、Meta、AI+、FCM、Google、GitHub、Microsoft、Apple、Steam、Twitter、Spotify、AdBlock、直连（IPv4优先）、香港/日本/美国/新加坡、其他节点），遥测拦截用 `coloros-reject`、AI+ 用 `ai-rules` |
 
 Raw 链接（`main` 分支）：
 

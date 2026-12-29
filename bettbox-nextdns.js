@@ -8,8 +8,10 @@
  * 与内置 managed.js 相比只改了这几处：
  *   1. chinaDNS 改为 NextDNS 的 DoH（KK-OPPO 档案 889f35，走 #DIRECT 443 端口直连），
  *      让所有国内/直连 DNS 查询都经过 NextDNS 过滤；defaultDNS 仍用 223.6.6.6 / 119.29.29.29 解析 DoH 域名。
- *   2. ruleOptionsEnable 按当前托管模式里实际启用的策略组预设：
- *      手动选择、Meta、FCM、Google 开启；其余内置组（自动选择、AI、YouTube、GitHub 等）关闭。
+ *   2. ruleOptionsEnable 按 KK 在 Bettbox 里实际启用的策略组预设（对应 2026-12-29 截图里的 20 个组）：
+ *      手动选择、Meta、FCM、Google、GitHub、Microsoft、Apple、Steam、Twitter、Spotify、AdBlock 开启；
+ *      其余内置组（自动选择、AI、YouTube、Telegram、TikTok、Netflix、PikPak、Crypto 等）关闭。
+ *      「直连」组默认选中「🇨🇳 直连 | IPv4优先」（createDirectGroup 里写死，与截图一致）。
  *   3. 独立覆写脚本不会收到 Bettbox 注入的 bettboxRoutes / bettboxOrder，
  *      这里内置「遥测拦截」（coloros-reject，REJECT，最高优先级）与「AI+」（ai-rules，走代理选择器）
  *      两个自定义分流组，以及对应的策略组展示顺序；
@@ -28,19 +30,19 @@ const ruleOptionsEnable = {
   'FCM': true,
   'YouTube': false,
   'Google': true,
-  'GitHub': false,
-  'Microsoft': false,
-  'Apple': false,
+  'GitHub': true,
+  'Microsoft': true,
+  'Apple': true,
   'Telegram': false,
-  'Steam': false,
+  'Steam': true,
   'TikTok': false,
-  'Twitter': false,
+  'Twitter': true,
   'Meta': true,
   'Netflix': false,
   'PikPak': false,
-  'Spotify': false,
+  'Spotify': true,
   'Crypto': false,
-  'AdBlock': false,
+  'AdBlock': true,
 
   '极简国内外分流模式': false,
   '生成地区自动选择组': false,
@@ -400,7 +402,7 @@ const builtinCustomRoutes = [
   },
 ];
 
-// 策略组展示顺序，对应托管模式「分流管理」里当前保存的顺序（只列启用中的组，其余地区组殿后）
+// 策略组展示顺序，对应 KK 截图里的顺序（「默认代理」始终由代码排在第一位）
 const builtinGroupOrder = [
   '遥测拦截',
   '手动选择',
@@ -408,11 +410,18 @@ const builtinGroupOrder = [
   'AI+',
   'FCM',
   'Google',
+  'GitHub',
+  'Microsoft',
+  'Apple',
+  'Steam',
+  'Twitter',
+  'Spotify',
+  'AdBlock',
   '直连',
-  '美国',
-  '新加坡',
   '香港',
   '日本',
+  '美国',
+  '新加坡',
   '台湾',
   '其他节点',
 ];
