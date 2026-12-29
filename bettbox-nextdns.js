@@ -11,6 +11,8 @@
  *      KK 当前移动网络下直连 dns.nextdns.io:443 会被干扰/限速导致解析超时，所以改走默认代理；
  *      proxy-server-nameserver（解析订阅节点域名）单独用国内 AliDNS / DNSPod DoH（proxyServerDNS）直连，
  *      避免「节点域名要先连上代理才能解析」的循环依赖，节点域名稳定可解析。
+ *      nameserver-policy 里的兜底通配 '*' 也从 system 改为 chinaDNS，未命中任何分流规则的查询同样走
+ *      NextDNS，不再漏给系统 DNS（'rule-set:private' 保持 system）。
  *   2. ruleOptionsEnable 按 KK 在 Bettbox 里实际启用的策略组预设（对应 2026-12-29 截图里的 20 个组）：
  *      手动选择、Meta、FCM、Google、GitHub、Microsoft、Apple、Steam、Twitter、Spotify、AdBlock 开启；
  *      其余内置组（自动选择、AI、YouTube、Telegram、TikTok、Netflix、PikPak、Crypto 等）关闭。
@@ -377,7 +379,8 @@ Compatible_With_Bettbox.policyGroupOptions = serviceConfigs.map((svc) => svc.nam
 // - AI+：kaiserxie/Clash-rules 的 ai-rules.txt（domain 格式），走代理选择器（默认出口 默认代理）
 // 规则集地址：托管模式原本由 Bettbox 把 raw.githubusercontent.com 链接改写成 cdn.jsdelivr.net 镜像再交给内核，
 // 独立脚本收不到这步改写，所以这里直接写 jsDelivr 的带提交号直链（国内可达，且不会像 @main 那样撞上旧缓存）。
-// 以后 coloros-reject.txt / ai-rules.txt 有更新时，把下面的 97feed3bfccfbb857333106528d11ba83c64d803 换成最新提交号即可。
+// coloros-reject.txt 钉在 ac0fcef3d147622e59f45769e814e2a05f7839c4（52 条，含 Jump App 广告 SDK 域名），
+// ai-rules.txt 钉在 97feed3bfccfbb857333106528d11ba83c64d803；对应文件有更新时换成最新提交号即可。
 const builtinCustomRoutes = [
   {
     name: '遥测拦截',
@@ -388,7 +391,7 @@ const builtinCustomRoutes = [
         type: 'geosite',
         tag: 'coloros-reject',
         behavior: 'classical',
-        url: 'https://cdn.jsdelivr.net/gh/kaiserxie/Clash-rules@97feed3bfccfbb857333106528d11ba83c64d803/coloros-reject.txt',
+        url: 'https://cdn.jsdelivr.net/gh/kaiserxie/Clash-rules@ac0fcef3d147622e59f45769e814e2a05f7839c4/coloros-reject.txt',
         format: 'text',
       },
     ],
@@ -1014,7 +1017,8 @@ function buildDnsAndHostsConfig(config, dnsPolicies) {
   const nodeDns = config['x-node-dns'] || {};
   const proxyServerPolicy = nodeDns['proxy-server-nameserver-policy'] || {};
 
-  const nameserverPolicy = { '*': 'system', 'rule-set:private': 'system', 'rule-set:douyin': undefined };
+  // 兜底 '*' 由 system 改为 chinaDNS：未命中任何 rule-set 的域名也走 NextDNS，避免漏给系统 DNS；private 仍交系统
+  const nameserverPolicy = { '*': chinaDNS, 'rule-set:private': 'system', 'rule-set:douyin': undefined };
   for (const [provider, servers] of dnsPolicies) nameserverPolicy[`rule-set:${provider}`] ??= servers;
   nameserverPolicy['rule-set:douyin'] ??= douyinDNS;
   nameserverPolicy[`rule-set:${['cn', ...directDnsRuleProviders].join(',')}`] = chinaDNS;
