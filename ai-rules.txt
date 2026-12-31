@@ -143,7 +143,6 @@ api.stytch.com
 +.labs.google
 +.langchain.com
 +.liveperson.net
-+.llama.com
 +.lmstudio.ai
 +.lovable.app
 +.lovable.dev
@@ -153,15 +152,11 @@ api.stytch.com
 +.magnific.com
 +.manus.im
 +.manuscdn.com
-+.meta.ai
-+.metaaiusercontent.com
-+.metaaivm.com
 +.midjourney.com
 +.minimax.io
 +.mistral.ai
 +.moonshot.ai
 +.mozilla.ai
-+.muse.ai
 +.notebook.google
 +.notebooklm.google
 +.notegpt.io
